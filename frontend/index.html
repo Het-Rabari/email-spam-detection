@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spam Shield | Email Classifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div class="aurora aurora-left"></div>
+  <div class="aurora aurora-right"></div>
+  <main class="layout fade-in">
+    <section class="hero">
+      <span class="badge">Production Demo</span>
+      <h1>Spam Shield</h1>
+      <p>Real-time spam detection with a clean API-driven workflow. Paste any email text and get an instant, confidence-based prediction.</p>
+      <div class="hero-metrics">
+        <div><h3 id="service-status">Connecting...</h3><p>API Status</p></div>
+        <div><h3 id="model-status">Checking...</h3><p>Model Readiness</p></div>
+      </div>
+    </section>
+    <section class="panel slide-up">
+      <form id="predict-form">
+        <label for="email-text">Email content</label>
+        <textarea id="email-text" name="text" placeholder="Paste email body here..." required minlength="5"></textarea>
+        <div class="actions">
+          <button type="button" id="load-example">Use Example</button>
+          <button type="submit" id="predict-btn">Analyze Email</button>
+        </div>
+      </form>
+      <div class="loading hidden" id="loading-state"><div class="spinner"></div><p>Analyzing language patterns...</p></div>
+      <article class="result hidden" id="result-card" aria-live="polite">
+        <header><h2>Prediction Result</h2><span id="result-tag">-</span></header>
+        <p class="confidence">Confidence: <strong id="confidence-value">0%</strong></p>
+        <div class="probability-grid">
+          <div><p>Ham Probability</p><div class="bar-track"><div id="ham-bar" class="bar ham"></div></div><strong id="ham-value">0%</strong></div>
+          <div><p>Spam Probability</p><div class="bar-track"><div id="spam-bar" class="bar spam"></div></div><strong id="spam-value">0%</strong></div>
+        </div>
+        <section class="signals" id="signals-box">
+          <h3>Why this result?</h3>
+          <div class="signals-grid">
+            <div><p>Spam Signals</p><ul id="spam-signals" class="signal-list"></ul></div>
+            <div><p>Ham Signals</p><ul id="ham-signals" class="signal-list"></ul></div>
+          </div>
+        </section>
+      </article>
+      <p class="error hidden" id="error-box"></p>
+    </section>
+  </main>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
